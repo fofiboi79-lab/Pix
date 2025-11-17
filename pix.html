@@ -1,0 +1,433 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Minimal ASCII Video Player | Export&lt;/title&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg: #F5F5F7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card: #FFFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--text: #1D1D1F;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--sub: #86868B;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--accent: #0071E3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--shadow: 0 4px 24px rgba(0,0,0,.08);</p>
+<p class="p1">}</p>
+<p class="p1">*{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1">body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>letter-spacing: .2px;</p>
+<p class="p1">}</p>
+<p class="p1">#panel{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 25%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 32px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 28px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-y: auto;</p>
+<p class="p1">}</p>
+<p class="p1">.section{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: var(--radius);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 24px;</p>
+<p class="p1">}</p>
+<p class="p1">.section h3{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 17px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom: 20px;</p>
+<p class="p1">}</p>
+<p class="p1">/* Apple 滑块 */</p>
+<p class="p1">.slider{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #E0E0E0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 10px 0;</p>
+<p class="p1">}</p>
+<p class="p1">.slider::-webkit-slider-thumb{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 2px 8px rgba(0,113,227,.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1">}</p>
+<p class="p1">/* 预览区 */</p>
+<p class="p1">#preview{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 75%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #000;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 40px;</p>
+<p class="p1">}</p>
+<p class="p1">#output{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>white-space: pre;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font: 7px/7px monospace;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #FFF;</p>
+<p class="p1">}</p>
+<p class="p1">/* 圆角按钮 */</p>
+<p class="p1">.btn{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #FFF;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition: transform .1s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1">}</p>
+<p class="p1">.btn:hover{transform: translateY(-1px)}</p>
+<p class="p1">.btn:active{transform: translateY(0)}</p>
+<p class="p1">.btn:disabled{opacity: .4;cursor: not-allowed}</p>
+<p class="p1">/* 文件选择 */</p>
+<p class="p1">.fileLabel{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 10px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1">}</p>
+<p class="p1">input[type=file]{display:none}</p>
+<p class="p1">/* 颜色选择 */</p>
+<p class="p1">.colorRow{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1">}</p>
+<p class="p1">input[type=color]{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1">}</p>
+<p class="p1">select{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 8px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid #D2D2D7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p1">}</p>
+<p class="p1">/* 录制状态 */</p>
+<p class="p1">.recording{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: #FF3B30 !important;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>animation: pulse 1.2s infinite;</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes pulse{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0%{opacity: 1}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>50%{opacity: .7}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>100%{opacity: 1}</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 左侧调节面板 --&gt;</p>
+<p class="p1">&lt;div id="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;视频&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="fileLabel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="file" id="upload" accept="video/*"&gt; 选择视频</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 16px;display: flex;gap: 12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="playBtn" class="btn" disabled&gt;▶ 播放&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="pauseBtn" class="btn" disabled&gt;❚❚ 暂停&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;字符&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text" id="charset" value=" .:-=+*#%@" style="width: 100%;padding: 8px;border:1px solid #D2D2D7;border-radius: 8px;font-size: 14px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;密度&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="density" class="slider" min="40" max="200" value="100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="dval" style="float:right;font-size: 13px"&gt;100&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;帧率&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="fps" class="slider" min="5" max="30" value="15"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="fval" style="float:right;font-size: 13px"&gt;15&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;色彩&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="colorMode"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="mono"&gt;单色&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="gradient"&gt;渐变&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="rainbow"&gt;彩虹&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="colorRow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;主色&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="color" id="color1" value="#00FFAD"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="colorRow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;渐变色&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="color" id="color2" value="#FF0051"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;强度&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="colorStrength" class="slider" min="0" max="100" value="100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="csval" style="float:right;font-size: 13px"&gt;100&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;饱和度&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="saturation" class="slider" min="0" max="200" value="100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="sval" style="float:right;font-size: 13px"&gt;100&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;调整&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;亮度&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="brightness" class="slider" min="-100" max="100" value="0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="bval" style="float:right;font-size: 13px"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;对比度&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" id="contrast" class="slider" min="0" max="200" value="100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="cval" style="float:right;font-size: 13px"&gt;100&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 12px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label style="font-size: 13px;color: var(--sub)"&gt;反色&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="checkbox" id="invert"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 新增导出 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;导出&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="pngBtn" class="btn" disabled&gt;📥 导出 PNG&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="height: 12px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="webmBtn" class="btn" disabled&gt;🎬 导出 WebM&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- 右侧预览 --&gt;</p>
+<p class="p1">&lt;div id="preview"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;pre id="output"&gt;&lt;/pre&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;video id="video" muted style="display:none"&gt;&lt;/video&gt;</p>
+<p class="p1">&lt;canvas id="canvas" style="display:none"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* ===== 控制节点 ===== */</p>
+<p class="p1">const upload <span class="Apple-converted-space">  </span>= document.getElementById('upload');</p>
+<p class="p1">const video<span class="Apple-converted-space">    </span>= document.getElementById('video');</p>
+<p class="p1">const canvas <span class="Apple-converted-space">  </span>= document.getElementById('canvas');</p>
+<p class="p1">const ctx<span class="Apple-converted-space">      </span>= canvas.getContext('2d');</p>
+<p class="p1">const output <span class="Apple-converted-space">  </span>= document.getElementById('output');</p>
+<p class="p1">const playBtn<span class="Apple-converted-space">  </span>= document.getElementById('playBtn');</p>
+<p class="p1">const pauseBtn = document.getElementById('pauseBtn');</p>
+<p class="p1">const pngBtn <span class="Apple-converted-space">  </span>= document.getElementById('pngBtn');</p>
+<p class="p1">const webmBtn<span class="Apple-converted-space">  </span>= document.getElementById('webmBtn');</p>
+<p class="p2"><br></p>
+<p class="p1">const nodes = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>charset , colorMode , color1 , color2 , colorStrength , saturation ,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>brightness , contrast , density , invert , fps</p>
+<p class="p1">};</p>
+<p class="p1">Object.values(nodes).forEach(el=&gt;el.addEventListener('input',updateLabels));</p>
+<p class="p1">function updateLabels(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dval.textContent = density.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fval.textContent = fps.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>csval.textContent = colorStrength.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sval.textContent = saturation.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>bval.textContent = brightness.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cval.textContent = contrast.value;</p>
+<p class="p1">}</p>
+<p class="p1">updateLabels();</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 视频上传 &amp; 播放 ===== */</p>
+<p class="p1">upload.addEventListener('change',e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const file = e.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!file)return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video.src = URL.createObjectURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video.load();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>[playBtn,pauseBtn,pngBtn,webmBtn].forEach(b=&gt;b.disabled=false);</p>
+<p class="p1">});</p>
+<p class="p1">playBtn.addEventListener('click',()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video.play();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playing=true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lastFrame=0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>requestFrame();</p>
+<p class="p1">});</p>
+<p class="p1">pauseBtn.addEventListener('click',()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>video.pause();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>playing=false;</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 抽帧循环 ===== */</p>
+<p class="p1">let playing=false, lastFrame=0;</p>
+<p class="p1">const frameInterval = ()=&gt;1000/parseInt(fps.value);</p>
+<p class="p1">function requestFrame(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!playing)return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const now=performance.now();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(now-lastFrame&gt;=frameInterval()){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>drawFrame();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lastFrame=now;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>requestAnimationFrame(requestFrame);</p>
+<p class="p1">}</p>
+<p class="p1">function drawFrame(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(video.paused||video.ended)return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const maxWidth = parseInt(density.value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const scale = maxWidth / video.videoWidth;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.width<span class="Apple-converted-space">  </span>= maxWidth;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas.height = Math.floor(video.videoHeight * scale);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.drawImage(video,0,0,canvas.width,canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderASCII(ctx.getImageData(0,0,canvas.width,canvas.height));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 彩色 ASCII 渲染 ===== */</p>
+<p class="p1">function renderASCII(d){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const {data,width,height} = d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const chars = charset.value || ' .:-=+*#%@';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const brightness = parseInt(nodes.brightness.value);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const contrast = parseInt(nodes.contrast.value)/100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const invert = invert.checked;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const strength = parseInt(colorStrength.value)/100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sat = parseInt(saturation.value)/100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mode = colorMode.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const c1 = hexToRgb(color1.value), c2 = hexToRgb(color2.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let html='';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let y=0;y&lt;height;y++){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for(let x=0;x&lt;width;x++){</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const i=(y*width+x)*4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let gray=0.299*data[i]+0.587*data[i+1]+0.114*data[i+2];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gray=(gray-128)*contrast+128+brightness;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gray=Math.min(255,Math.max(0,gray));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(invert)gray=255-gray;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const idx=Math.floor(gray/255*(chars.length-1));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ch=chars[idx];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let color='#FFFFFF';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(mode==='mono'){</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color=interpolateColor('#000000',color1.value,gray/255*strength);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}else if(mode==='gradient'){</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color=interpolateColor(color1.value,color2.value,gray/255*strength);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}else if(mode==='rainbow'){</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hue=(gray/255)*360;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color=hslToHex(hue,sat*100,50);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>html+=`&lt;span style="color:${color}"&gt;${ch}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html+='&lt;br&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>output.innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 导出 PNG ===== */</p>
+<p class="p1">pngBtn.addEventListener('click',()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 把当前 output 画到临时 canvas</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const temp=document.createElement('canvas');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tctx=temp.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rect=output.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>temp.width=rect.width;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>temp.height=rect.height;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tctx.fillStyle='#000';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tctx.fillRect(0,0,temp.width,temp.height);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tctx.font='7px monospace';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tctx.fillStyle='#fff';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lines=output.textContent.split('\n');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lines.forEach((line,i)=&gt;tctx.fillText(line,0,(i+1)*7));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>temp.toBlob(blob=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url=URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a=document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href=url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.download='ascii.png';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 导出 WebM ===== */</p>
+<p class="p1">let recorder=null, recordedChunks=[];</p>
+<p class="p1">webmBtn.addEventListener('click',toggleRecording);</p>
+<p class="p2"><br></p>
+<p class="p1">function toggleRecording(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(recorder&amp;&amp;recorder.state==='recording'){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recorder.stop();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>webmBtn.textContent='🎬 导出 WebM';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>webmBtn.classList.remove('recording');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* 开始录制 */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>recordedChunks=[];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const stream=canvas.captureStream(30);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>recorder=new MediaRecorder(stream,{mimeType:'video/webm'});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>recorder.ondataavailable=e=&gt;recordedChunks.push(e.data);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>recorder.onstop=()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob=new Blob(recordedChunks,{type:'video/webm'});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url=URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a=document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href=url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.download='ascii.webm';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>recorder.start();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>webmBtn.textContent='⏹ 停止录制';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>webmBtn.classList.add('recording');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ===== 小工具 ===== */</p>
+<p class="p1">function hexToRgb(hex){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r=parseInt(hex.slice(1,3),16),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>g=parseInt(hex.slice(3,5),16),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>b=parseInt(hex.slice(5,7),16);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return{r,g,b};</p>
+<p class="p1">}</p>
+<p class="p1">function interpolateColor(c1,c2,t){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const a=hexToRgb(c1), b=hexToRgb(c2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r=Math.round(a.r+(b.r-a.r)*t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const g=Math.round(a.g+(b.g-a.g)*t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const b=Math.round(a.b+(b.b-a.b)*t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return`rgb(${r},${g},${b})`;</p>
+<p class="p1">}</p>
+<p class="p1">function hslToHex(h,s,l){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>l/=100; const a=s*Math.min(l,1-l)/100;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const f=n=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const k=(n+h/30)%12;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const color=l-a*Math.max(Math.min(k-3,9-k,1),-1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return Math.round(255*color).toString(16).padStart(2,'0');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return`#${f(0)}${f(8)}${f(4)}`;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
